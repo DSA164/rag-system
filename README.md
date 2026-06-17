@@ -1,45 +1,93 @@
-# Rag System
+# 2026 Project 04 — RAG System
 
-![AI Engineering](https://img.shields.io/badge/AI-engineering-blue)
+## Purpose
 
-## AI Engineering Learning Program
+This project is part of the `AI-Engineering-Lab` learning roadmap.
 
-This repository is part of my **AI Engineering learning journey**.
+It introduces a basic Retrieval Augmented Generation system. The goal is to make documents searchable and usable as grounded context for an LLM.
 
-Designed and developed **from scratch by myself with AI assistance for research and ideation**.
+This project should stay simple and explicit. It is not yet an enterprise RAG platform.
 
----
+## Why this project exists
 
-## Description
+After learning workflow automation, I need to understand how an LLM can answer from external documents instead of relying only on its internal knowledge.
 
-Basic Retrieval Augmented Generation system.
+The core pipeline is:
 
----
+```text
+documents
+  ↓
+chunking
+  ↓
+embeddings
+  ↓
+vector index
+  ↓
+retrieval
+  ↓
+context injection
+  ↓
+answer with sources
+```
 
-## Learning objectives
+This project teaches the minimum viable RAG loop.
 
-- Build production-ready AI systems
-- Master LLM infrastructure
-- Develop advanced RAG architectures
-- Build autonomous AI agents
-- Integrate multimodal AI systems
+## Learning focus
 
----
+This project focuses on:
+
+- document loading;
+- chunking strategies;
+- embeddings;
+- vector databases;
+- top-k retrieval;
+- prompt construction with retrieved context;
+- source citation;
+- refusal when context is insufficient;
+- simple RAG evaluation.
+
+## Minimal milestone
+
+Load a small Markdown document, split it into chunks, embed the chunks, retrieve the most relevant chunks for a question, and display them.
+
+## Final deliverable
+
+A small document question-answering prototype able to:
+
+- ingest a few documents;
+- chunk them;
+- create embeddings;
+- retrieve relevant chunks;
+- answer with citations;
+- say that it does not know when the answer is not present.
 
 ## Repository structure
 
-src/ → implementation  
-docs/ → architecture  
-tests/ → experiments  
-examples/ → demos  
-docker/ → container setup  
+Recommended structure:
 
----
+```text
+data/raw/        original documents
+data/processed/  cleaned documents or chunks
+notes/           RAG concept notes
+src/             ingest, chunk, embed, retrieve, answer
+evaluations/     test questions and observations
+MENTORING.md     guided exercises and validation checklist
+learning_log.md  session-by-session observations
+```
 
-## Progress tracking
+## Success criteria
 
-See `progress.md`
+By the end of this project, I should be able to explain:
 
-Started: 2026-03-10
+- why chunking matters;
+- how embeddings are used for retrieval;
+- what top-k retrieval means;
+- why citations are important;
+- how to detect an unsupported answer;
+- why RAG is not the same thing as fine-tuning.
 
-Status: 🚧 In progress
+## Relation to the next project
+
+This project prepares `2026_project_05--rag_enterprise`.
+
+Once the basic RAG loop works, the next step is to make it more robust with metadata, filtering, permissions, incremental indexing, and evaluation.
